@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+
+  --color-apple-bg: #F5EFFB;
+  --color-apple-card: rgba(255, 255, 255, 0.8);
+  --color-apple-border: #E8DDF5;
+  --color-apple-text: #2A2235;
+  --color-apple-muted: #7A6F8A;
+
+  --color-apple-blue: #8E63DF;
+  --color-apple-pink: #DF6FA2;
+  --color-apple-green: #2BB67D;
+  --color-apple-orange: #E89B3C;
+  --color-apple-red: #E85D75;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F5EFFB;
+    background-image: linear-gradient(155deg, #FDF4F8 0%, #F5EFFB 50%, #F1ECFA 100%);
+    background-attachment: fixed;
+    color: #2A2235;
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@layer utilities {
+  .apple-card {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(216, 180, 254, 0.45);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(147, 102, 232, 0.06);
+  }
+
+  .apple-glass {
+    background-color: rgba(253, 244, 248, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .apple-input {
+    border-radius: 14px;
+    border: 1px solid rgba(216, 180, 254, 0.55);
+    background-color: rgba(255, 255, 255, 0.88);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .apple-input:focus {
+    outline: none;
+    border-color: #8E63DF;
+    box-shadow: 0 0 0 3px rgba(142, 99, 223, 0.16);
+  }
+
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pb-safe-offset {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+}
